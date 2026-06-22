@@ -1,0 +1,203 @@
+@import "tailwindcss";
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    color: #fff;
+    background-color: #ffffff; /* Define o fundo padrão do site como branco sólido */
+    font-family: Verdana;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Animação para o Fundo Desfocado */
+@keyframes fadeInFundo {
+  from {
+    opacity: 0.7;
+    backdrop-filter: blur(0px);
+  }
+  to {
+    opacity: 1;
+    backdrop-filter: blur(1px);
+  } /* Ajuste o blur se quiser mais ou menos embaçado */
+}
+
+/* Animação para o Card Branco */
+@keyframes deslizarCard {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-fundo {
+  animation: fadeInFundo 1s ease-out forwards;
+}
+
+.animate-card {
+  animation: deslizarCard 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes surgirLogo {
+  0% {
+    opacity: 0;
+    transform: scale(0.9) translateY(15px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes pulsarSuave {
+  0%,
+  100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 0px rgba(235, 242, 249, 0.053));
+  }
+  50% {
+    transform: scale(1.03);
+    filter: drop-shadow(0 0 15px rgba(162, 243, 128, 0.4));
+  }
+}
+
+/* Classe única que combina os dois efeitos */
+.animacao-logo-laer {
+  animation:
+    surgirLogo 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards,
+    pulsarSuave 3s ease-in-out infinite 0.6s; /* Começa logo após o surgimento */
+}
+
+/* 1. Criamos a animação usando apenas margem interna para flutuar, deixando as coordenadas livres */
+/* 1. Criamos a animação usando apenas margem interna para flutuar, deixando as coordenadas livres */
+/* Garanta que a animação use margin-top para não quebrar o absolute */
+@keyframes flutuarSemConflito {
+  0% {
+    margin-top: 0px;
+  }
+  50% {
+    margin-top: -8px;
+  }
+  100% {
+    margin-top: 0px;
+  }
+}
+
+/* 🍃 Animação de Balanço (Sway/Wiggle) */
+@keyframes folhaBalanco {
+  0%,
+  100% {
+    transform: rotate(-8deg);
+  }
+  50% {
+    transform: rotate(8deg);
+  }
+}
+
+/* 🌊 Animação de Flutuação Suave (Floating) */
+@keyframes folhaFlutua {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* ✨ Animação de Brilho de Cor (Glow) */
+@keyframes folhaEnergia {
+  0%,
+  100% {
+    color: #ffd000;
+    filter: drop-shadow(0 0 0px #ffd000);
+  }
+  50% {
+    color: #ffffff;
+    filter: drop-shadow(0 0 8px #ffd000);
+  }
+}
+
+/* 🍃 Opção B: Brisa Leve (Versão mais forte e perceptível) */
+@keyframes folhaBrisa {
+  0%,
+  100% {
+    transform: rotate(0deg) skewX(0deg);
+  }
+  33% {
+    transform: rotate(-7deg) skewX(-4deg);
+  } /* Aumentou de -3deg para -7deg */
+  66% {
+    transform: rotate(7deg) skewX(4deg);
+  } /* Aumentou de 3deg para 7deg */
+}
+
+/* 🌊 Forçador da Gota Flutuante Premium */
+.gota-suave-laer {
+  animation: gotaFlutuaEfeito 3s ease-in-out infinite !important;
+}
+
+@keyframes gotaFlutuaEfeito {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px); /* Move 10px para cima de forma fluida */
+  }
+}
+
+/* ✨ Opção 1: Respiro de Luz Humano (Opacidade que varia de forma super suave) */
+@keyframes textoRespiro {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* 🌊 Opção 2: Ondulação Sutil (Sobe e desce quase parado, bem premium) */
+@keyframes textoOndulacao {
+  0%,
+  100% {
+    transform: translate(-50%, 0);
+  }
+  50% {
+    transform: translate(-50%, -6px);
+  }
+}
+
+/* 🌊 Flutuação Individual Premium (Não interfere nos vizinhos) */
+.flutuar-suave-laer {
+  animation: flutuarEfeitoIndividual 4s ease-in-out infinite;
+  display: inline-block; /* Garante que o transform funcione perfeitamente */
+}
+
+@keyframes flutuarEfeitoIndividual {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px); /* Sobe 8px de forma bem leve */
+  }
+}
+
+/* 🌊 Cria uma extensão de fundo infinita para baixo a partir do fim da seção */
+.secao-intro-laer {
+  overflow-x: hidden; /* Corta qualquer vazamento para os lados */
+}
